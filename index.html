@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Road to Formula 1</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta property="og:image" content="cover.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111316;
+      --panel: #1c2026;
+      --panel-2: #252a31;
+      --line: #3b424c;
+      --text: #f5f7fb;
+      --muted: #a9b2bf;
+      --red: #e44845;
+      --gold: #f4b942;
+      --green: #44c17b;
+      --cyan: #48b8d8;
+      --blue: #5f7eea;
+      --ink: #08090b;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(17, 19, 22, .3), var(--bg) 78%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 96px),
+        #15191e;
+      color: var(--text);
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      min-height: 42px;
+      color: var(--text);
+      background: var(--panel-2);
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.22);
+      background: #303741;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .48;
+    }
+
+    .app {
+      width: min(1220px, calc(100vw - 28px));
+      margin: 0 auto;
+      padding: 22px 0 30px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 4.4rem);
+      line-height: .94;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      max-width: 680px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .ghost {
+      min-width: 42px;
+      padding: 0 12px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .panel, .card, .event-box {
+      background: rgba(28, 32, 38, .92);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(0,0,0,.24);
+    }
+
+    .panel {
+      padding: 14px;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .helmet {
+      width: 76px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #fff 0 10%, var(--gold) 11% 43%, var(--red) 44% 66%, #171b21 67%);
+      border: 3px solid #eef3fb;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .name-row strong {
+      display: block;
+      font-size: 1.12rem;
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(72,184,216,.15);
+      border: 1px solid rgba(72,184,216,.34);
+      color: #d4f6ff;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+
+    .team-line {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      padding: 10px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 7px;
+      min-height: 74px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      display: block;
+      font-size: .78rem;
+      text-transform: uppercase;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.28rem;
+    }
+
+    .bar {
+      margin-top: 8px;
+      height: 7px;
+      background: rgba(255,255,255,.09);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      width: 20%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--cyan), var(--gold));
+      border-radius: inherit;
+    }
+
+    .track-panel {
+      overflow: hidden;
+      min-height: 354px;
+      position: relative;
+    }
+
+    .track {
+      min-height: 354px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 16px;
+      align-items: stretch;
+      background:
+        linear-gradient(130deg, rgba(72,184,216,.12), transparent 42%),
+        linear-gradient(310deg, rgba(228,72,69,.12), transparent 38%),
+        #171b20;
+    }
+
+    .circuit {
+      position: relative;
+      min-height: 312px;
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 48%, transparent 0 31%, #2c3137 32% 47%, transparent 48%),
+        repeating-linear-gradient(45deg, #232a2f 0 14px, #20262b 14px 28px);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .circuit::before {
+      content: "";
+      position: absolute;
+      inset: 36px 42px;
+      border: 18px solid #3d444d;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px #171b20, 0 0 0 4px #171b20;
+    }
+
+    .circuit::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 7px;
+      height: 100%;
+      background: repeating-linear-gradient(180deg, #f4f4f4 0 13px, #111316 13px 26px);
+      opacity: .75;
+      transform: rotate(9deg);
+    }
+
+    .car {
+      position: absolute;
+      left: 16%;
+      top: 54%;
+      width: 118px;
+      aspect-ratio: 2.35;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 14px 16px rgba(0,0,0,.45));
+      transition: left .6s ease, top .6s ease, transform .6s ease;
+      z-index: 2;
+    }
+
+    .car-body {
+      position: absolute;
+      inset: 22% 7%;
+      background: linear-gradient(90deg, var(--red), #ffdd62 54%, var(--cyan));
+      clip-path: polygon(0 45%, 20% 16%, 70% 14%, 100% 42%, 90% 72%, 22% 76%);
+    }
+
+    .car-nose {
+      position: absolute;
+      right: 0;
+      top: 39%;
+      width: 28%;
+      height: 17%;
+      background: #e9eef6;
+      clip-path: polygon(0 0, 100% 48%, 0 100%);
+    }
+
+    .wheel {
+      position: absolute;
+      width: 18%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #050608;
+      border: 3px solid #eef3fb;
+      bottom: 2%;
+    }
+
+    .wheel.front { right: 14%; }
+    .wheel.back { left: 18%; }
+
+    .cockpit {
+      position: absolute;
+      left: 45%;
+      top: 24%;
+      width: 17%;
+      aspect-ratio: 1.2;
+      border-radius: 50% 50% 45% 45%;
+      background: #111316;
+      border: 2px solid rgba(255,255,255,.7);
+    }
+
+    .season-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .season-card h2, .event-box h2, .panel h2 {
+      margin: 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .position {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: .9;
+    }
+
+    .mini {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.35;
+    }
+
+    .ladder {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) 32px;
+      align-items: center;
+      gap: 8px;
+      padding: 9px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+      color: var(--muted);
+    }
+
+    .step.active {
+      color: var(--text);
+      border-color: rgba(244,185,66,.6);
+      background: rgba(244,185,66,.1);
+    }
+
+    .step.done {
+      color: #d6ffe7;
+      border-color: rgba(68,193,123,.35);
+    }
+
+    .step b { color: inherit; }
+
+    .main-flow {
+      display: grid;
+      gap: 16px;
+    }
+
+    .event-box {
+      padding: 16px;
+    }
+
+    .event-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .event-box p {
+      margin: 0;
+      color: #d8dee8;
+      line-height: 1.55;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .choice {
+      padding: 10px;
+      text-align: left;
+      min-height: 84px;
+    }
+
+    .choice b {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .choice span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.3;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .action {
+      padding: 10px 8px;
+      min-height: 82px;
+    }
+
+    .action i {
+      display: block;
+      font-style: normal;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .action span {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-top: 3px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      padding: 13px;
+      min-height: 136px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: .95rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: .9rem;
+    }
+
+    .log {
+      margin-top: 12px;
+      max-height: 238px;
+      overflow: auto;
+      display: grid;
+      gap: 7px;
+      padding-right: 4px;
+    }
+
+    .log-entry {
+      padding: 9px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.045);
+      color: #d8dee8;
+      font-size: .88rem;
+      line-height: 1.35;
+    }
+
+    .contract-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .contract {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+
+    .contract strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .contract span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 3px;
+    }
+
+    .contract button {
+      min-height: 36px;
+      padding: 0 12px;
+      background: rgba(68,193,123,.18);
+      border-color: rgba(68,193,123,.32);
+    }
+
+    .end-screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(8,9,11,.82);
+      z-index: 10;
+    }
+
+    .end-screen.show {
+      display: grid;
+    }
+
+    .end-card {
+      width: min(620px, 100%);
+      padding: 24px;
+      background: #1c2026;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.5);
+    }
+
+    .end-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 8vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .end-card p {
+      color: #d8dee8;
+      line-height: 1.55;
+    }
+
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background:
+        linear-gradient(140deg, rgba(228,72,69,.18), transparent 40%),
+        linear-gradient(320deg, rgba(72,184,216,.18), transparent 44%),
+        rgba(8,9,11,.94);
+      z-index: 20;
+    }
+
+    .start-card {
+      width: min(680px, 100%);
+      padding: 26px;
+      background: #1c2026;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.5);
+    }
+
+    .start-card h2 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .start-card p {
+      color: #d8dee8;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .language-grid button {
+      padding: 14px 10px;
+      min-height: 72px;
+      background: rgba(255,255,255,.07);
+      border-color: rgba(255,255,255,.12);
+      font-weight: 800;
+    }
+
+    .primary {
+      background: linear-gradient(90deg, var(--red), #c8384e);
+      border-color: rgba(255,255,255,.16);
+      padding: 0 16px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 900px) {
+      header, .grid, .track, .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .actions, .choices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app {
+        width: min(100% - 18px, 1220px);
+        padding-top: 12px;
+      }
+
+      .stats, .actions, .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .track {
+        padding: 12px;
+      }
+
+      .circuit {
+        min-height: 240px;
+      }
+
+      .car {
+        width: 92px;
+      }
+
+      .language-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="start-screen" id="startScreen" role="dialog" aria-modal="true">
+    <div class="start-card">
+      <h2>Road to Formula 1</h2>
+      <p>Escolha o idioma para comecar. Choose your language to start. Tria l'idioma per comencar.</p>
+      <div class="language-grid">
+        <button data-lang="pt">Portugues</button>
+        <button data-lang="en">English</button>
+        <button data-lang="ca">Catala</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app">
+    <header>
+      <div>
+        <h1>Road to Formula 1</h1>
+        <p class="tagline">Comece no kart, administre dinheiro, encare entrevistas, escolha equipes e tente subir de F4 ate F1 antes que a carreira acabe.</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="saveBtn" title="Salvar carreira">Salvar</button>
+        <button class="ghost" id="loadBtn" title="Carregar carreira">Carregar</button>
+        <button class="ghost" id="resetBtn" title="Reiniciar carreira">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <aside class="panel">
+        <div class="profile">
+          <div class="helmet" aria-hidden="true">1</div>
+          <div>
+            <div class="name-row">
+              <strong id="driverName">Piloto Rookie</strong>
+              <span class="badge" id="stageBadge">Kart</span>
+            </div>
+            <div class="team-line" id="teamLine">Equipe: Garagem da Familia</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Dinheiro</span><strong id="money">$0</strong></div>
+          <div class="stat"><span>Temporada</span><strong id="season">1</strong></div>
+          <div class="stat"><span>Habilidade</span><strong id="skill">0</strong><div class="bar"><i id="skillBar"></i></div></div>
+          <div class="stat"><span>Fisico</span><strong id="fitness">0</strong><div class="bar"><i id="fitnessBar"></i></div></div>
+          <div class="stat"><span>Reputacao</span><strong id="rep">0</strong><div class="bar"><i id="repBar"></i></div></div>
+          <div class="stat"><span>Pressao</span><strong id="pressure">0</strong><div class="bar"><i id="pressureBar"></i></div></div>
+        </div>
+
+        <div class="ladder" id="ladder"></div>
+
+        <h2 style="margin-top:16px;">Mercado</h2>
+        <div class="contract-list" id="contracts"></div>
+      </aside>
+
+      <section class="main-flow">
+        <div class="panel track-panel">
+          <div class="track">
+            <div class="circuit" aria-label="Pista de corrida estilizada">
+              <div class="car" id="car" aria-hidden="true">
+                <div class="car-body"></div>
+                <div class="car-nose"></div>
+                <div class="cockpit"></div>
+                <div class="wheel back"></div>
+                <div class="wheel front"></div>
+              </div>
+            </div>
+            <div class="season-card">
+              <div>
+                <h2>Ultimo Grande Premio</h2>
+                <div class="position" id="lastResult">--</div>
+                <p class="mini" id="resultText">Sua carreira esta no box. Escolha a primeira acao.</p>
+              </div>
+              <div>
+                <h2>Rivalidade</h2>
+                <p class="mini" id="rivalText">Nenhum rival declarado ainda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-box">
+          <div class="event-title">
+            <h2 id="eventTitle">Inicio da carreira</h2>
+            <span class="badge" id="eventTag">decisao</span>
+          </div>
+          <p id="eventText">Voce tem um kart usado, uma familia apostando em voce e pouco dinheiro. A rota existe, mas cada escolha cobra um preco.</p>
+          <div class="choices" id="choices"></div>
+        </div>
+
+        <div class="actions">
+          <button class="action" id="trainBtn"><i>▲</i>Treinar<span>+habilidade, custa dinheiro</span></button>
+          <button class="action" id="raceBtn"><i>▶</i>Correr<span>resultado, premio e risco</span></button>
+          <button class="action" id="interviewBtn"><i>◆</i>Entrevista<span>midia, reputacao, rival</span></button>
+          <button class="action" id="restBtn"><i>■</i>Descansar<span>baixa pressao, recupera fisico</span></button>
+          <button class="action" id="marketBtn"><i>★</i>Negociar<span>tente subir de categoria</span></button>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Objetivo</h3>
+            <p id="objective">Venca no kart, junte dinheiro e assine com uma equipe de F4.</p>
+          </article>
+          <article class="card">
+            <h3>Conselho do engenheiro</h3>
+            <p id="tip">Habilidade ganha corrida. Reputacao abre portas. Pressao demais quebra carreira.</p>
+          </article>
+          <article class="card">
+            <h3>Diario</h3>
+            <div class="log" id="log"></div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="end-screen" id="endScreen" role="dialog" aria-modal="true">
+    <div class="end-card">
+      <h2 id="endTitle">Fim de carreira</h2>
+      <p id="endText"></p>
+      <button class="primary" id="againBtn">Tentar outra carreira</button>
+    </div>
+  </div>
+
+  <script>
+    const stages = ["Kart", "F4", "F3", "F2", "F1"];
+    const teams = {
+      Kart: [
+        { name: "Family Garage", cost: 0, salary: 0, perf: 8, req: 0 },
+        { name: "Kart Club Senna", cost: 900, salary: 100, perf: 14, req: 8 },
+        { name: "Green-Yellow Academy", cost: 1800, salary: 180, perf: 20, req: 16 }
+      ],
+      F4: [
+        { name: "Prema Junior", cost: 6200, salary: 900, perf: 24, req: 28 },
+        { name: "Campos Young", cost: 4200, salary: 650, perf: 19, req: 22 },
+        { name: "Van Amersfoort Academy", cost: 5000, salary: 720, perf: 21, req: 24 }
+      ],
+      F3: [
+        { name: "Trident Next", cost: 9200, salary: 1500, perf: 28, req: 42 },
+        { name: "ART Junior", cost: 11800, salary: 1900, perf: 34, req: 49 },
+        { name: "Hitech Velocity", cost: 9800, salary: 1600, perf: 30, req: 45 }
+      ],
+      F2: [
+        { name: "DAMS Project", cost: 16000, salary: 3200, perf: 36, req: 60 },
+        { name: "Rodin Motorsport", cost: 14500, salary: 2900, perf: 33, req: 56 },
+        { name: "Virtuosi Works", cost: 19000, salary: 4200, perf: 40, req: 65 }
+      ],
+      F1: [
+        { name: "Maranello Rosso", cost: 0, salary: 12000, perf: 48, req: 84 },
+        { name: "Silver Arrow GP", cost: 0, salary: 11000, perf: 47, req: 82 },
+        { name: "Milton Keynes Bulls", cost: 0, salary: 12500, perf: 50, req: 88 },
+        { name: "Woking Papaya", cost: 0, salary: 9800, perf: 45, req: 78 }
+      ]
+    };
+
+    const I18N = {
+      pt: {
+        locale: "pt-BR",
+        driver: "Piloto Rookie",
+        teamNames: { "Family Garage": "Garagem da Familia", "Green-Yellow Academy": "Academia Verde-Amarela" },
+        tagline: "Comece no kart, administre dinheiro, encare entrevistas, escolha equipes e tente subir de F4 ate F1 antes que a carreira acabe.",
+        save: "Salvar", load: "Carregar", reset: "Reiniciar",
+        saveTitle: "Salvar carreira", loadTitle: "Carregar carreira", resetTitle: "Reiniciar carreira",
+        team: "Equipe", money: "Dinheiro", season: "Temporada", skill: "Habilidade", fitness: "Fisico", reputation: "Reputacao", pressure: "Pressao",
+        market: "Mercado", lastGp: "Ultimo Grande Premio", rivalry: "Rivalidade", objective: "Objetivo", engineer: "Conselho do engenheiro", diary: "Diario",
+        actions: {
+          train: ["Treinar", "+habilidade, custa dinheiro"],
+          race: ["Correr", "resultado, premio e risco"],
+          interview: ["Entrevista", "midia, reputacao, rival"],
+          rest: ["Descansar", "baixa pressao, recupera fisico"],
+          market: ["Negociar", "tente subir de categoria"]
+        },
+        tags: { decision: "decisao", finance: "financas", training: "treino", risk: "risco", race: "corrida", media: "midia", rival: "rival", box: "box", physical: "fisico", contracts: "contratos", market: "mercado", system: "sistema" },
+        ladder: { Kart: "base tecnica", F4: "primeiro monoposto", F3: "olheiros atentos", F2: "ultima peneira", F1: "assento dos sonhos" },
+        tips: [
+          "Equipes melhores custam caro nas bases, mas reduzem o caos em dias de corrida.",
+          "Uma entrevista agressiva pode render manchetes e criar inimigos no paddock.",
+          "Se o fisico cair, ate um piloto rapido erra em volta decisiva.",
+          "Dinheiro negativo por muitas rodadas encerra a carreira.",
+          "Para subir, voce precisa de reputacao, dinheiro e uma temporada forte."
+        ],
+        noRival: "Nenhum rival declarado ainda.",
+        rivalTension: (name, value) => `${name}: ${value}/100 de tensao`,
+        resultBox: "Sua carreira esta no box. Escolha a primeira acao.",
+        resultDnf: "Abandono doloroso. O patrocinador quer explicacoes.",
+        resultP: (pos) => `P${pos}. Resultado que mexe com reputacao, mercado e rivalidades.`,
+        objectiveF1: "Venca na F1, controle a pressao e transforme potencial em legado.",
+        objectiveNext: (stage) => `Construa reputacao e dinheiro para chegar a ${stage}.`,
+        contractMeta: (stage, cost, req) => `${stage} · entrada ${cost} · req rep ${req}`,
+        sign: "Assinar", promote: "Subir",
+        eventDefaultTitle: "Dia no paddock", eventDefaultText: "Escolha uma acao para avancar.",
+        startText: "Voce tem um kart usado, uma familia apostando em voce e pouco dinheiro. A rota existe, mas cada escolha cobra um preco.",
+        logs: {
+          start: "Voce entrou no kart com $2400 e um sonho grande demais para caber no capacete.",
+          train: (cost) => `Treino intenso: habilidade subiu, mas a conta caiu ${cost}.`,
+          dnf: "Abandono: um toque, um pneu furado e a volta para os boxes em silencio.",
+          race: (pos, reward) => `Corrida: P${pos}, premio de ${reward} e reputacao ajustada.`,
+          calm: "Entrevista calma: o paddock gostou da maturidade.",
+          headline: (name) => `Manchete quente: ${name} virou seu rival declarado.`,
+          upgrade: "A equipe nao amou a frase, mas prometeu uma peca nova.",
+          rest: "Descanso e fisioterapia: menos pressao, mais energia para a proxima etapa.",
+          portfolio: (gain) => `Portfolio enviado: reputacao +${gain}.`,
+          sponsor: (gain) => `Patrocinio fechado: entrada de ${gain}, cobranca publica incluida.`,
+          promotion: (team, stage) => `Promocao: contrato assinado com ${team} em ${stage}.`,
+          contract: (team) => `Contrato assinado com ${team}.`,
+          rivalCreated: (name) => `${name} reclamou da sua defesa. Rivalidade criada.`,
+          season: "Nova temporada: taxas, viagens e testes custaram dinheiro.",
+          saved: "Carreira salva no navegador.",
+          loaded: "Carreira carregada."
+        },
+        events: {
+          noTrainingMoney: ["Sem verba para treino", (cost) => `O simulador e os pneus custam ${cost}. Voce precisa correr ou negociar patrocinio.`],
+          trainDone: ["Treino concluido", "Sua equipe encontrou decimos no setor lento. O engenheiro sorriu pela primeira vez na semana."],
+          raceLost: ["Corrida perdida", "Voce abandonou. A imprensa pergunta se foi azar, excesso de agressividade ou falta de preparo."],
+          podium: ["Podio!", "Voce subiu ao podio. Cameras, champagne barato nas bases e empresarios chegando perto."],
+          flag: ["Bandeirada", "A corrida terminou. Agora o paddock quer saber se voce esta pronto para o proximo salto."],
+          interview: ["Entrevista pos-sessao", "Um reporter pergunta se sua equipe esta te segurando ou se o rival e superestimado."],
+          mature: ["Resposta madura", "Voce protegeu a equipe e assumiu responsabilidade. Nao virou manchete, mas construiu confianca."],
+          rivalry: ["Rivalidade acesa", (name) => `${name} respondeu nas redes. Agora cada disputa roda a roda pesa mais.`],
+          tense: ["Clima tenso", "O chefe de equipe fechou a cara. Ainda assim, o carro ganhou um pequeno upgrade."],
+          recovery: ["Recuperacao", "Voce saiu do paddock por um dia, treinou leve e voltou respirando melhor."],
+          market: ["Mercado de pilotos", "As equipes olham para tres coisas: reputacao, dinheiro e resultados recentes. Contratos disponiveis estao no painel Mercado."],
+          emails: ["Emails enviados", "Videos onboard, resultados e clips de entrevistas foram parar nas mesas certas."],
+          contractsOpen: ["Contratos abertos", "Escolha uma equipe no painel Mercado. Se o botao estiver travado, falta dinheiro ou reputacao."],
+          sponsor: ["Novo patrocinador", "O dinheiro chegou. Agora tem logo no macacao e meta minima de resultado."],
+          signed: ["Contrato assinado", (team) => `Voce agora corre pela ${team}. O carro mudou, as expectativas tambem.`],
+          noSave: ["Nada salvo", "Ainda nao existe carreira salva neste navegador."]
+        },
+        choices: {
+          diplomatic: ["Diplomatico", "+reputacao, -pressao"],
+          provoke: ["Provocar rival", "+midia, rivalidade cresce"],
+          blame: ["Culpar o carro", "+chance de equipe, +pressao"],
+          upgrades: ["Cobrar upgrades", "+chance de equipe, +pressao"],
+          sponsor: ["Chamar patrocinador", "risco por dinheiro"],
+          portfolio: ["Mandar portfolio", "+chance no mercado"],
+          contracts: ["Ver contratos", "use o painel Mercado"]
+        },
+        end: {
+          again: "Tentar outra carreira",
+          broke: ["Falencia no paddock", "Sem dinheiro para inscricoes, viagens e pneus, sua carreira termina antes do proximo contrato."],
+          burnout: ["Burnout", "A pressao passou do limite. Voce precisou parar antes de transformar talento em assento."],
+          window: ["Janela perdida", "Os olheiros seguiram para pilotos mais jovens. Sua rota ate a F1 fechou."],
+          injury: ["Lesao", "O corpo cobrou a conta. Sem preparo fisico, nao ha superlicenca que salve."],
+          win: ["Voce chegou la", "De kart usado a vencedor na F1. Sua historia virou contrato, pressao e volta perfeita no domingo."]
+        }
+      },
+      en: {
+        locale: "en-US",
+        driver: "Rookie Driver",
+        teamNames: { "Family Garage": "Family Garage", "Green-Yellow Academy": "Green-Yellow Academy" },
+        tagline: "Start in karting, manage money, face interviews, choose teams and climb from F4 to F1 before your career runs out.",
+        save: "Save", load: "Load", reset: "Restart",
+        saveTitle: "Save career", loadTitle: "Load career", resetTitle: "Restart career",
+        team: "Team", money: "Money", season: "Season", skill: "Skill", fitness: "Fitness", reputation: "Reputation", pressure: "Pressure",
+        market: "Market", lastGp: "Last Grand Prix", rivalry: "Rivalry", objective: "Objective", engineer: "Engineer's advice", diary: "Diary",
+        actions: {
+          train: ["Train", "+skill, costs money"],
+          race: ["Race", "result, prize and risk"],
+          interview: ["Interview", "media, reputation, rival"],
+          rest: ["Rest", "lowers pressure, restores fitness"],
+          market: ["Negotiate", "try to move up"]
+        },
+        tags: { decision: "decision", finance: "finance", training: "training", risk: "risk", race: "race", media: "media", rival: "rival", box: "garage", physical: "fitness", contracts: "contracts", market: "market", system: "system" },
+        ladder: { Kart: "technical base", F4: "first single-seater", F3: "scouts watching", F2: "final filter", F1: "dream seat" },
+        tips: [
+          "Better junior teams are expensive, but they reduce chaos on race days.",
+          "An aggressive interview can create headlines and enemies in the paddock.",
+          "If fitness drops, even a quick driver makes mistakes in the decisive lap.",
+          "Negative money for too long ends the career.",
+          "To move up, you need reputation, money and a strong season."
+        ],
+        noRival: "No declared rival yet.",
+        rivalTension: (name, value) => `${name}: ${value}/100 tension`,
+        resultBox: "Your career is in the garage. Choose the first action.",
+        resultDnf: "Painful retirement. The sponsor wants explanations.",
+        resultP: (pos) => `P${pos}. A result that shifts reputation, market value and rivalries.`,
+        objectiveF1: "Win in F1, control pressure and turn potential into legacy.",
+        objectiveNext: (stage) => `Build reputation and money to reach ${stage}.`,
+        contractMeta: (stage, cost, req) => `${stage} · fee ${cost} · req rep ${req}`,
+        sign: "Sign", promote: "Move up",
+        eventDefaultTitle: "Day in the paddock", eventDefaultText: "Choose an action to continue.",
+        startText: "You have a used kart, a family betting on you and very little money. The route exists, but every choice has a price.",
+        logs: {
+          start: "You entered karting with $2400 and a dream too big to fit inside the helmet.",
+          train: (cost) => `Hard training: skill went up, but the bill took ${cost}.`,
+          dnf: "Retirement: contact, a puncture and a silent return to the garage.",
+          race: (pos, reward) => `Race: P${pos}, prize of ${reward} and reputation adjusted.`,
+          calm: "Calm interview: the paddock liked the maturity.",
+          headline: (name) => `Hot headline: ${name} became your declared rival.`,
+          upgrade: "The team did not love the quote, but promised a new part.",
+          rest: "Rest and physio: less pressure, more energy for the next round.",
+          portfolio: (gain) => `Portfolio sent: reputation +${gain}.`,
+          sponsor: (gain) => `Sponsorship closed: ${gain} received, public pressure included.`,
+          promotion: (team, stage) => `Promotion: contract signed with ${team} in ${stage}.`,
+          contract: (team) => `Contract signed with ${team}.`,
+          rivalCreated: (name) => `${name} complained about your defence. Rivalry created.`,
+          season: "New season: fees, travel and testing cost money.",
+          saved: "Career saved in the browser.",
+          loaded: "Career loaded."
+        },
+        events: {
+          noTrainingMoney: ["No budget for training", (cost) => `Simulator time and tyres cost ${cost}. You need to race or negotiate sponsorship.`],
+          trainDone: ["Training complete", "Your team found tenths in the slow sector. The engineer smiled for the first time this week."],
+          raceLost: ["Race lost", "You retired. The press asks whether it was bad luck, over-aggression or poor preparation."],
+          podium: ["Podium!", "You reached the podium. Cameras, cheap junior champagne and managers getting closer."],
+          flag: ["Chequered flag", "The race is over. Now the paddock wants to know whether you are ready for the next jump."],
+          interview: ["Post-session interview", "A reporter asks whether your team is holding you back or your rival is overrated."],
+          mature: ["Mature answer", "You protected the team and took responsibility. It did not become a headline, but it built trust."],
+          rivalry: ["Rivalry lit", (name) => `${name} replied online. Now every wheel-to-wheel fight matters more.`],
+          tense: ["Tense atmosphere", "The team principal frowned. Still, the car got a small upgrade."],
+          recovery: ["Recovery", "You left the paddock for a day, trained lightly and came back breathing easier."],
+          market: ["Driver market", "Teams look at three things: reputation, money and recent results. Available contracts are in the Market panel."],
+          emails: ["Emails sent", "Onboards, results and interview clips landed on the right desks."],
+          contractsOpen: ["Contracts open", "Choose a team in the Market panel. If the button is locked, you lack money or reputation."],
+          sponsor: ["New sponsor", "The money arrived. Now there is a logo on the suit and a minimum result target."],
+          signed: ["Contract signed", (team) => `You now race for ${team}. The car changed, and so did the expectations.`],
+          noSave: ["No save", "There is no saved career in this browser yet."]
+        },
+        choices: {
+          diplomatic: ["Diplomatic", "+reputation, -pressure"],
+          provoke: ["Provoke rival", "+media, rivalry grows"],
+          blame: ["Blame the car", "+team chance, +pressure"],
+          upgrades: ["Demand upgrades", "+team chance, +pressure"],
+          sponsor: ["Call sponsor", "risk for money"],
+          portfolio: ["Send portfolio", "+market chance"],
+          contracts: ["View contracts", "use the Market panel"]
+        },
+        end: {
+          again: "Try another career",
+          broke: ["Paddock bankruptcy", "Without money for entries, travel and tyres, your career ends before the next contract."],
+          burnout: ["Burnout", "Pressure passed the limit. You had to stop before turning talent into a seat."],
+          window: ["Window lost", "The scouts moved on to younger drivers. Your route to F1 closed."],
+          injury: ["Injury", "Your body collected the debt. Without fitness, no super licence can save you."],
+          win: ["You made it", "From used kart to F1 winner. Your story became contract, pressure and a perfect Sunday lap."]
+        }
+      },
+      ca: {
+        locale: "ca-ES",
+        driver: "Pilot Rookie",
+        teamNames: { "Family Garage": "Garatge Familiar", "Green-Yellow Academy": "Academia Verda-i-Groga" },
+        tagline: "Comenca al karting, gestiona els diners, afronta entrevistes, tria equips i puja de F4 a F1 abans que la carrera s'esgoti.",
+        save: "Desa", load: "Carrega", reset: "Reinicia",
+        saveTitle: "Desa la carrera", loadTitle: "Carrega la carrera", resetTitle: "Reinicia la carrera",
+        team: "Equip", money: "Diners", season: "Temporada", skill: "Habilitat", fitness: "Fisic", reputation: "Reputacio", pressure: "Pressio",
+        market: "Mercat", lastGp: "Ultim Gran Premi", rivalry: "Rivalitat", objective: "Objectiu", engineer: "Consell de l'enginyer", diary: "Diari",
+        actions: {
+          train: ["Entrenar", "+habilitat, costa diners"],
+          race: ["Correr", "resultat, premi i risc"],
+          interview: ["Entrevista", "mitjans, reputacio, rival"],
+          rest: ["Descansar", "baixa pressio, recupera fisic"],
+          market: ["Negociar", "intenta pujar de categoria"]
+        },
+        tags: { decision: "decisio", finance: "finances", training: "entrenament", risk: "risc", race: "cursa", media: "mitjans", rival: "rival", box: "box", physical: "fisic", contracts: "contractes", market: "mercat", system: "sistema" },
+        ladder: { Kart: "base tecnica", F4: "primer monoplaça", F3: "observadors atents", F2: "ultim filtre", F1: "seient somiat" },
+        tips: [
+          "Els millors equips de base son cars, pero redueixen el caos els dies de cursa.",
+          "Una entrevista agressiva pot crear titulars i enemics al paddock.",
+          "Si el fisic cau, fins i tot un pilot rapid falla a la volta decisiva.",
+          "Els diners negatius durant massa rondes tanquen la carrera.",
+          "Per pujar, necessites reputacio, diners i una temporada forta."
+        ],
+        noRival: "Encara no tens cap rival declarat.",
+        rivalTension: (name, value) => `${name}: ${value}/100 de tensio`,
+        resultBox: "La teva carrera es al box. Tria la primera accio.",
+        resultDnf: "Abandonament doloros. El patrocinador vol explicacions.",
+        resultP: (pos) => `P${pos}. Resultat que mou reputacio, mercat i rivalitats.`,
+        objectiveF1: "Guanya a la F1, controla la pressio i converteix el potencial en llegat.",
+        objectiveNext: (stage) => `Construeix reputacio i diners per arribar a ${stage}.`,
+        contractMeta: (stage, cost, req) => `${stage} · entrada ${cost} · req rep ${req}`,
+        sign: "Signar", promote: "Pujar",
+        eventDefaultTitle: "Dia al paddock", eventDefaultText: "Tria una accio per continuar.",
+        startText: "Tens un kart usat, una familia apostant per tu i pocs diners. La ruta existeix, pero cada decisio te un preu.",
+        logs: {
+          start: "Has entrat al karting amb $2400 i un somni massa gran per cabre dins el casc.",
+          train: (cost) => `Entrenament intens: l'habilitat puja, pero el compte baixa ${cost}.`,
+          dnf: "Abandonament: un toc, una punxada i tornada silenciosa al box.",
+          race: (pos, reward) => `Cursa: P${pos}, premi de ${reward} i reputacio ajustada.`,
+          calm: "Entrevista calmada: el paddock ha valorat la maduresa.",
+          headline: (name) => `Titular calent: ${name} s'ha convertit en el teu rival declarat.`,
+          upgrade: "A l'equip no li ha encantat la frase, pero ha promes una peça nova.",
+          rest: "Descans i fisioterapia: menys pressio, mes energia per a la proxima ronda.",
+          portfolio: (gain) => `Portafoli enviat: reputacio +${gain}.`,
+          sponsor: (gain) => `Patrocini tancat: entren ${gain}, pressio publica inclosa.`,
+          promotion: (team, stage) => `Promocio: contracte signat amb ${team} a ${stage}.`,
+          contract: (team) => `Contracte signat amb ${team}.`,
+          rivalCreated: (name) => `${name} s'ha queixat de la teva defensa. Rivalitat creada.`,
+          season: "Nova temporada: taxes, viatges i tests han costat diners.",
+          saved: "Carrera desada al navegador.",
+          loaded: "Carrera carregada."
+        },
+        events: {
+          noTrainingMoney: ["Sense pressupost per entrenar", (cost) => `El simulador i els pneumàtics costen ${cost}. Necessites correr o negociar patrocini.`],
+          trainDone: ["Entrenament complet", "El teu equip ha trobat decimes al sector lent. L'enginyer ha somrigut per primera vegada aquesta setmana."],
+          raceLost: ["Cursa perduda", "Has abandonat. La premsa pregunta si ha estat mala sort, massa agressivitat o poca preparacio."],
+          podium: ["Podi!", "Has pujat al podi. Cameras, cava barat de categories inferiors i representants acostant-se."],
+          flag: ["Bandera de quadres", "La cursa s'ha acabat. Ara el paddock vol saber si estas a punt per al proxim salt."],
+          interview: ["Entrevista post-sessio", "Un periodista pregunta si el teu equip et frena o si el rival esta sobrevalorat."],
+          mature: ["Resposta madura", "Has protegit l'equip i has assumit responsabilitat. No ha estat titular, pero ha construit confiança."],
+          rivalry: ["Rivalitat encesa", (name) => `${name} ha respost a les xarxes. Ara cada duel roda a roda pesa mes.`],
+          tense: ["Ambient tens", "El cap d'equip ha fet mala cara. Tot i aixi, el cotxe rep una petita millora."],
+          recovery: ["Recuperacio", "Has sortit del paddock un dia, has entrenat suau i has tornat respirant millor."],
+          market: ["Mercat de pilots", "Els equips miren tres coses: reputacio, diners i resultats recents. Els contractes disponibles son al panell Mercat."],
+          emails: ["Correus enviats", "Onboards, resultats i clips d'entrevistes han arribat a les taules correctes."],
+          contractsOpen: ["Contractes oberts", "Tria un equip al panell Mercat. Si el boto esta bloquejat, falten diners o reputacio."],
+          sponsor: ["Nou patrocinador", "Els diners han arribat. Ara hi ha un logo al mono i un objectiu minim de resultat."],
+          signed: ["Contracte signat", (team) => `Ara corres per ${team}. El cotxe ha canviat, i tambe les expectatives.`],
+          noSave: ["Res desat", "Encara no hi ha cap carrera desada en aquest navegador."]
+        },
+        choices: {
+          diplomatic: ["Diplomatic", "+reputacio, -pressio"],
+          provoke: ["Provocar rival", "+mitjans, creix la rivalitat"],
+          blame: ["Culpar el cotxe", "+opcio d'equip, +pressio"],
+          upgrades: ["Demanar millores", "+opcio d'equip, +pressio"],
+          sponsor: ["Trucar patrocinador", "risc per diners"],
+          portfolio: ["Enviar portafoli", "+opcio al mercat"],
+          contracts: ["Veure contractes", "fes servir el panell Mercat"]
+        },
+        end: {
+          again: "Provar una altra carrera",
+          broke: ["Fallida al paddock", "Sense diners per inscripcions, viatges i pneumàtics, la carrera acaba abans del proxim contracte."],
+          burnout: ["Burnout", "La pressio ha superat el limit. Has hagut d'aturar-te abans de convertir talent en seient."],
+          window: ["Finestra perduda", "Els observadors han passat a pilots mes joves. La teva ruta cap a la F1 s'ha tancat."],
+          injury: ["Lesio", "El cos ha cobrat el deute. Sense fisic, cap superllicencia et salva."],
+          win: ["Ho has aconseguit", "D'un kart usat a guanyador de F1. La teva historia s'ha convertit en contracte, pressio i una volta perfecta de diumenge."]
+        }
+      }
+    };
+
+    const rivals = ["Luca Moretti", "Theo Wagner", "Rafael Campos", "Nico Varga", "Mateo Klein"];
+    let lang = "pt";
+    let state;
+
+    const $ = (id) => document.getElementById(id);
+    const txt = () => I18N[lang];
+    const teamName = (name) => txt().teamNames[name] || name;
+    const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, value));
+    const money = (value) => "$" + Math.round(value).toLocaleString(txt().locale);
+    const chance = (percent) => Math.random() * 100 < percent;
+    const currentStage = () => stages[state.stage];
+    const currentTeams = () => teams[currentStage()];
+    const nextStage = () => stages[state.stage + 1];
+    const addLog = (text) => {
+      state.log.unshift(text);
+      state.log = state.log.slice(0, 8);
+    };
+
+    function initialState(selectedLang = lang) {
+      lang = selectedLang;
+      return {
+        lang,
+        name: txt().driver,
+        stage: 0,
+        team: teams.Kart[0],
+        money: 2400,
+        season: 1,
+        rounds: 0,
+        skill: 12,
+        fitness: 66,
+        reputation: 8,
+        pressure: 20,
+        morale: 58,
+        media: 8,
+        wins: 0,
+        podiums: 0,
+        lastResult: "--",
+        rival: null,
+        event: null,
+        log: [txt().logs.start]
+      };
+    }
+
+    function setLanguage(selectedLang, keepState = false) {
+      lang = selectedLang;
+      document.documentElement.lang = selectedLang === "pt" ? "pt-BR" : selectedLang === "ca" ? "ca" : "en";
+      if (!keepState || !state) state = initialState(selectedLang);
+      state.lang = selectedLang;
+      if (state.name === "Piloto Rookie" || state.name === "Rookie Driver" || state.name === "Pilot Rookie") state.name = txt().driver;
+      $("startScreen").style.display = "none";
+      render();
+    }
+
+    function score() {
+      return state.skill * .45 + state.fitness * .2 + state.reputation * .13 + state.morale * .1 + state.team.perf * .45 - state.pressure * .18;
+    }
+
+    function setEvent(title, tag, text, choices = []) {
+      state.event = { title, tag, text, choices };
+      render();
+    }
+
+    function setStaticText() {
+      const t = txt();
+      document.querySelector(".tagline").textContent = t.tagline;
+      $("saveBtn").textContent = t.save;
+      $("loadBtn").textContent = t.load;
+      $("resetBtn").textContent = t.reset;
+      $("saveBtn").title = t.saveTitle;
+      $("loadBtn").title = t.loadTitle;
+      $("resetBtn").title = t.resetTitle;
+      const labels = document.querySelectorAll(".stat span");
+      [t.money, t.season, t.skill, t.fitness, t.reputation, t.pressure].forEach((label, index) => labels[index].textContent = label);
+      document.querySelector("aside.panel h2").textContent = t.market;
+      document.querySelector(".season-card h2").textContent = t.lastGp;
+      document.querySelectorAll(".season-card h2")[1].textContent = t.rivalry;
+      document.querySelectorAll(".card h3")[0].textContent = t.objective;
+      document.querySelectorAll(".card h3")[1].textContent = t.engineer;
+      document.querySelectorAll(".card h3")[2].textContent = t.diary;
+      [["trainBtn", t.actions.train], ["raceBtn", t.actions.race], ["interviewBtn", t.actions.interview], ["restBtn", t.actions.rest], ["marketBtn", t.actions.market]].forEach(([id, parts]) => {
+        const icon = $(id).querySelector("i").outerHTML;
+        $(id).innerHTML = `${icon}${parts[0]}<span>${parts[1]}</span>`;
+      });
+      $("againBtn").textContent = t.end.again;
+    }
+
+    function render() {
+      setStaticText();
+      $("driverName").textContent = state.name;
+      $("stageBadge").textContent = currentStage();
+      $("teamLine").textContent = `${txt().team}: ${teamName(state.team.name)}`;
+      $("money").textContent = money(state.money);
+      $("season").textContent = state.season;
+      $("skill").textContent = Math.round(state.skill);
+      $("fitness").textContent = Math.round(state.fitness);
+      $("rep").textContent = Math.round(state.reputation);
+      $("pressure").textContent = Math.round(state.pressure);
+      $("skillBar").style.width = clamp(state.skill) + "%";
+      $("fitnessBar").style.width = clamp(state.fitness) + "%";
+      $("repBar").style.width = clamp(state.reputation) + "%";
+      $("pressureBar").style.width = clamp(state.pressure) + "%";
+      $("lastResult").textContent = state.lastResult;
+      $("rivalText").textContent = state.rival ? txt().rivalTension(state.rival.nome, state.rival.tensao) : txt().noRival;
+      $("resultText").textContent = resultCopy();
+      $("objective").textContent = objectiveCopy();
+      $("tip").textContent = txt().tips[(state.season + state.rounds + state.stage) % txt().tips.length];
+      $("car").style.left = `${16 + state.stage * 15}%`;
+      $("car").style.top = `${54 - state.stage * 7}%`;
+      $("car").style.transform = `rotate(${state.stage % 2 ? 8 : -8}deg)`;
+      renderLadder();
+      renderContracts();
+      renderEvent();
+      renderLog();
+      checkFailure();
+    }
+
+    function renderLadder() {
+      $("ladder").innerHTML = stages.map((stage, index) => {
+        const status = index < state.stage ? "done" : index === state.stage ? "active" : "";
+        const mark = index < state.stage ? "✓" : index === state.stage ? "●" : "○";
+        return `<div class="step ${status}"><b>${stage}</b><span>${txt().ladder[stage]}</span><b>${mark}</b></div>`;
+      }).join("");
+    }
+
+    function renderContracts() {
+      const list = $("contracts");
+      list.innerHTML = "";
+      const pool = currentTeams().filter((team) => team.name !== state.team.name);
+      const promotion = nextStage() ? teams[nextStage()].slice(0, 2) : [];
+      [...pool, ...promotion].forEach((team) => {
+        const targetStage = currentTeams().includes(team) ? currentStage() : nextStage();
+        const eligible = state.reputation >= team.req && state.money >= team.cost;
+        const row = document.createElement("div");
+        row.className = "contract";
+        row.innerHTML = `<div><strong>${teamName(team.name)}</strong><span>${txt().contractMeta(targetStage, money(team.cost), team.req)}</span></div>`;
+        const btn = document.createElement("button");
+        btn.textContent = targetStage === currentStage() ? txt().sign : txt().promote;
+        btn.disabled = !eligible;
+        btn.addEventListener("click", () => signTeam(team, targetStage));
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+
+    function renderEvent() {
+      const event = state.event || {};
+      $("eventTitle").textContent = event.title || txt().eventDefaultTitle;
+      $("eventTag").textContent = event.tag || txt().tags.decision;
+      $("eventText").textContent = event.text || txt().eventDefaultText;
+      const choices = $("choices");
+      choices.innerHTML = "";
+      (event.choices || []).forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.innerHTML = `<b>${choice.label}</b><span>${choice.hint}</span>`;
+        btn.addEventListener("click", choice.run);
+        choices.appendChild(btn);
+      });
+    }
+
+    function renderLog() {
+      $("log").innerHTML = state.log.map((item) => `<div class="log-entry">${item}</div>`).join("");
+    }
+
+    function objectiveCopy() {
+      if (state.stage === 4) return txt().objectiveF1;
+      return txt().objectiveNext(nextStage());
+    }
+
+    function resultCopy() {
+      if (state.lastResult === "--") return txt().resultBox;
+      if (state.lastResult === "DNF") return txt().resultDnf;
+      return txt().resultP(state.lastResult);
+    }
+
+    function train() {
+      const cost = 600 + state.stage * 900;
+      if (state.money < cost) {
+        setEvent(txt().events.noTrainingMoney[0], txt().tags.finance, txt().events.noTrainingMoney[1](money(cost)), []);
+        return;
+      }
+      state.money -= cost;
+      state.skill = clamp(state.skill + 5 + Math.random() * 6);
+      state.fitness = clamp(state.fitness - 4);
+      state.pressure = clamp(state.pressure + 3);
+      state.rounds++;
+      addLog(txt().logs.train(money(cost)));
+      maybeSeason();
+      setEvent(txt().events.trainDone[0], txt().tags.training, txt().events.trainDone[1], []);
+    }
+
+    function race() {
+      state.rounds++;
+      const s = score() + (Math.random() * 36 - 18);
+      const pos = Math.round(clamp(18 - s / 7, 1, 22));
+      const dnfRisk = clamp(10 + state.pressure * .11 - state.fitness * .05 + (state.rival ? state.rival.tensao * .04 : 0), 3, 28);
+      if (chance(dnfRisk)) {
+        state.lastResult = "DNF";
+        state.money += state.team.salary * .3;
+        state.reputation = clamp(state.reputation - 5);
+        state.pressure = clamp(state.pressure + 12);
+        state.fitness = clamp(state.fitness - 10);
+        addLog(txt().logs.dnf);
+        maybeSeason();
+        setEvent(txt().events.raceLost[0], txt().tags.risk, txt().events.raceLost[1], interviewChoices(true));
+        return;
+      }
+      state.lastResult = pos;
+      const reward = Math.max(300, state.team.salary + (23 - pos) * (180 + state.stage * 120));
+      state.money += reward;
+      state.reputation = clamp(state.reputation + Math.max(-2, 9 - pos / 2));
+      state.fitness = clamp(state.fitness - (7 + Math.random() * 8));
+      state.pressure = clamp(state.pressure + (pos <= 3 ? 2 : 6));
+      if (pos <= 1) state.wins++;
+      if (pos <= 3) state.podiums++;
+      if (state.rival && Math.abs(pos - state.rival.last) <= 2) state.rival.tensao = clamp(state.rival.tensao + 8);
+      addLog(txt().logs.race(pos, money(reward)));
+      maybeRival(pos);
+      maybeSeason();
+      if (state.stage === 4 && state.wins >= 5) return winGame();
+      setEvent(pos <= 3 ? txt().events.podium[0] : txt().events.flag[0], txt().tags.race, pos <= 3 ? txt().events.podium[1] : txt().events.flag[1], interviewChoices(false));
+    }
+
+    function interview() {
+      setEvent(txt().events.interview[0], txt().tags.media, txt().events.interview[1], interviewChoices(false));
+    }
+
+    function interviewChoices(afterCrash) {
+      return [
+        {
+          label: txt().choices.diplomatic[0],
+          hint: txt().choices.diplomatic[1],
+          run: () => {
+            state.reputation = clamp(state.reputation + 3);
+            state.pressure = clamp(state.pressure - 5);
+            addLog(txt().logs.calm);
+            setEvent(txt().events.mature[0], txt().tags.media, txt().events.mature[1], []);
+          }
+        },
+        {
+          label: txt().choices.provoke[0],
+          hint: txt().choices.provoke[1],
+          run: () => {
+            if (!state.rival) state.rival = { nome: rivals[Math.floor(Math.random() * rivals.length)], tensao: 25, last: 8 };
+            state.media = clamp(state.media + 12);
+            state.reputation = clamp(state.reputation + 2);
+            state.pressure = clamp(state.pressure + 8);
+            state.rival.tensao = clamp(state.rival.tensao + 18);
+            addLog(txt().logs.headline(state.rival.nome));
+            setEvent(txt().events.rivalry[0], txt().tags.rival, txt().events.rivalry[1](state.rival.nome), []);
+          }
+        },
+        {
+          label: afterCrash ? txt().choices.blame[0] : txt().choices.upgrades[0],
+          hint: afterCrash ? txt().choices.blame[1] : txt().choices.upgrades[1],
+          run: () => {
+            state.reputation = clamp(state.reputation + 1);
+            state.pressure = clamp(state.pressure + 10);
+            state.team.perf += 1;
+            addLog(txt().logs.upgrade);
+            setEvent(txt().events.tense[0], txt().tags.box, txt().events.tense[1], []);
+          }
+        }
+      ];
+    }
+
+    function rest() {
+      state.fitness = clamp(state.fitness + 14);
+      state.pressure = clamp(state.pressure - 12);
+      state.morale = clamp(state.morale + 5);
+      state.money -= 250 + state.stage * 250;
+      state.rounds++;
+      addLog(txt().logs.rest);
+      maybeSeason();
+      setEvent(txt().events.recovery[0], txt().tags.physical, txt().events.recovery[1], []);
+    }
+
+    function market() {
+      setEvent(txt().events.market[0], txt().tags.contracts, txt().events.market[1], [
+        {
+          label: txt().choices.sponsor[0],
+          hint: txt().choices.sponsor[1],
+          run: () => sponsor()
+        },
+        {
+          label: txt().choices.portfolio[0],
+          hint: txt().choices.portfolio[1],
+          run: () => {
+            const gain = state.podiums * 2 + state.wins * 3 + 3;
+            state.reputation = clamp(state.reputation + gain);
+            state.pressure = clamp(state.pressure + 4);
+            addLog(txt().logs.portfolio(gain));
+            setEvent(txt().events.emails[0], txt().tags.market, txt().events.emails[1], []);
+          }
+        },
+        {
+          label: txt().choices.contracts[0],
+          hint: txt().choices.contracts[1],
+          run: () => setEvent(txt().events.contractsOpen[0], txt().tags.market, txt().events.contractsOpen[1], [])
+        }
+      ]);
+    }
+
+    function sponsor() {
+      const gain = 1800 + state.stage * 2300 + Math.random() * 1800;
+      state.money += gain;
+      state.pressure = clamp(state.pressure + 9);
+      state.media = clamp(state.media + 4);
+      addLog(txt().logs.sponsor(money(gain)));
+      setEvent(txt().events.sponsor[0], txt().tags.finance, txt().events.sponsor[1], []);
+    }
+
+    function signTeam(team, targetStage) {
+      state.money -= team.cost;
+      state.team = { ...team };
+      if (targetStage !== currentStage()) {
+        state.stage++;
+        state.skill = clamp(state.skill + 3);
+        state.pressure = clamp(state.pressure + 12);
+        state.lastResult = "--";
+        addLog(txt().logs.promotion(teamName(team.name), currentStage()));
+      } else {
+        addLog(txt().logs.contract(teamName(team.name)));
+      }
+      setEvent(txt().events.signed[0], txt().tags.market, txt().events.signed[1](teamName(team.name)), []);
+      render();
+    }
+
+    function maybeRival(pos) {
+      if (!state.rival && pos <= 6 && chance(35)) {
+        state.rival = { nome: rivals[Math.floor(Math.random() * rivals.length)], tensao: 22, last: pos + Math.ceil(Math.random() * 3) };
+        addLog(txt().logs.rivalCreated(state.rival.nome));
+      } else if (state.rival) {
+        state.rival.last = clamp(pos + Math.round(Math.random() * 6 - 3), 1, 22);
+      }
+    }
+
+    function maybeSeason() {
+      if (state.rounds > 0 && state.rounds % 8 === 0) {
+        state.season++;
+        state.money -= 900 + state.stage * 1200;
+        state.pressure = clamp(state.pressure + 5);
+        state.fitness = clamp(state.fitness + 8);
+        addLog(txt().logs.season);
+      }
+    }
+
+    function checkFailure() {
+      if (state.money < -5000) return endGame(...txt().end.broke);
+      if (state.pressure >= 100) return endGame(...txt().end.burnout);
+      if (state.season > 11 && state.stage < 4) return endGame(...txt().end.window);
+      if (state.fitness <= 0) return endGame(...txt().end.injury);
+    }
+
+    function endGame(title, text) {
+      $("endTitle").textContent = title;
+      $("endText").textContent = text;
+      $("endScreen").classList.add("show");
+    }
+
+    function winGame() {
+      endGame(...txt().end.win);
+    }
+
+    function save() {
+      state.lang = lang;
+      localStorage.setItem("road-to-f1-save", JSON.stringify(state));
+      addLog(txt().logs.saved);
+      render();
+    }
+
+    function load() {
+      const raw = localStorage.getItem("road-to-f1-save");
+      if (!raw) {
+        setEvent(txt().events.noSave[0], txt().tags.system, txt().events.noSave[1], []);
+        return;
+      }
+      state = JSON.parse(raw);
+      lang = state.lang || lang;
+      addLog(txt().logs.loaded);
+      $("endScreen").classList.remove("show");
+      render();
+    }
+
+    function reset() {
+      state = initialState(lang);
+      $("endScreen").classList.remove("show");
+      render();
+    }
+
+    $("trainBtn").addEventListener("click", train);
+    $("raceBtn").addEventListener("click", race);
+    $("interviewBtn").addEventListener("click", interview);
+    $("restBtn").addEventListener("click", rest);
+    $("marketBtn").addEventListener("click", market);
+    $("saveBtn").addEventListener("click", save);
+    $("loadBtn").addEventListener("click", load);
+    $("resetBtn").addEventListener("click", reset);
+    $("againBtn").addEventListener("click", reset);
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    state = initialState("pt");
+    state.event = { title: I18N.pt.eventDefaultTitle, tag: I18N.pt.tags.decision, text: I18N.pt.startText, choices: [] };
+    render();
+  </script>
+</body>
+</html>
